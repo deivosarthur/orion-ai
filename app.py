@@ -6,6 +6,6 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🤖 Alura Agente RRHH AI")
+st.title("Alura Agente RRHH AI")
 
 st.write("Proyecto en construcción...")
