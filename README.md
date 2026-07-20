@@ -1,2 +1,15 @@
-# orion-ai
-Corporate Knowledge Assistant powered by Gemini, LangChain and FAISS.
+# 🤖 Alura Agente RRHH AI
+
+Asistente corporativo de Recursos Humanos basado en Inteligencia Artificial.
+
+## 🚀 Estado del proyecto
+
+🚧 En desarrollo
+
+## 🛠️ Tecnologías
+
+- Python
+- Streamlit
+- LangChain
+- Google Gemini
+- FAISS
