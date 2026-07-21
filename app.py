@@ -2,84 +2,128 @@ import streamlit as st
 
 from src.assistant.rag_assistant import RAGAssistant
 
+# ==========================================================
+# CONFIGURACIÓN DE LA PÁGINA
+# ==========================================================
 st.set_page_config(
-    page_title="Asistente RRHH",
+    page_title="ORION AI",
     page_icon="🤖",
     layout="wide",
 )
 
-# ==========================
-# Cache del asistente
-# ==========================
+# ==========================================================
+# CACHE DEL ASISTENTE
+# ==========================================================
 @st.cache_resource
 def obtener_assistant():
-
     return RAGAssistant()
 
-# ==========================
-# Inicializar sesión
-# ==========================
-if "messages" not in st.session_state:
-    st.session_state.messages = []
 
 assistant = obtener_assistant()
 
-# ==========================
-# Sidebar
-# ==========================
+# ==========================================================
+# SESIÓN
+# ==========================================================
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+# ==========================================================
+# SIDEBAR
+# ==========================================================
 with st.sidebar:
 
-    st.title("🤖 Asistente RRHH")
+    st.title("ORION AI")
 
-    st.markdown("### Tecnologías")
+    st.caption("Asistente Corporativo")
+
+    st.divider()
+
+    st.subheader("🟢 Estado")
+
+    st.success("Sistema operativo")
+
+    st.divider()
+
+    st.subheader("Base documental")
+
+    st.write("Reglamento Interno")
+
+    st.divider()
+
+    st.subheader("Modelo")
+
+    st.write("Gemini")
+
+    st.subheader("Motor RAG")
+
+    st.write("FAISS")
+
+    st.divider()
+
+    st.subheader("💡 Preguntas sugeridas")
 
     st.markdown("""
-- LangChain
-- Gemini
-- FAISS
-- Streamlit
+- Vacaciones
+- Jornada laboral
+- Licencias
+- Beneficios
 """)
 
     st.divider()
 
-    st.markdown("### Ejemplos de preguntas")
-
-    st.markdown("""
-- ¿Cuántos días de vacaciones corresponden?
-- ¿Cuál es la jornada laboral?
-- ¿Qué permisos existen?
-- ¿Cómo funcionan las licencias?
-""")
-
-    st.divider()
-
-    if st.button("🗑️ Nueva conversación"):
+    if st.button("Nueva conversación", use_container_width=True):
 
         st.session_state.messages = []
 
         st.rerun()
 
-# ==========================
-# Página principal
-# ==========================
-st.title("🤖 Asistente de Recursos Humanos")
+# ==========================================================
+# HEADER
+# ==========================================================
+st.title("ORION AI")
 
-st.write(
-    "Consulta el Reglamento Interno mediante Inteligencia Artificial."
+st.caption(
+    "Asistente Corporativo basado en IA Generativa"
 )
 
-# ==========================
-# Mostrar historial
-# ==========================
+st.write(
+    "Consulta el Reglamento Interno utilizando **Gemini + LangChain + FAISS**."
+)
+
+st.divider()
+
+# ==========================================================
+# BIENVENIDA
+# ==========================================================
+if len(st.session_state.messages) == 0:
+
+    st.info(
+        """
+ **Bienvenido**
+
+Puedes consultar cualquier información contenida en el Reglamento Interno.
+
+Algunas preguntas que puedes realizar:
+
+- ¿Cuántos días de vacaciones corresponden?
+- ¿Qué tipos de licencias existen?
+- ¿Cuál es la jornada laboral?
+- ¿Qué beneficios contempla el reglamento?
+"""
+    )
+
+# ==========================================================
+# HISTORIAL DEL CHAT
+# ==========================================================
 for mensaje in st.session_state.messages:
 
     with st.chat_message(mensaje["role"]):
 
         st.markdown(mensaje["content"])
 
-# ==========================
-# Entrada del usuario
-# ==========================
+# ==========================================================
+# ENTRADA DEL USUARIO
+# ==========================================================
 pregunta = st.chat_input(
     "Escribe tu pregunta..."
 )
@@ -87,7 +131,6 @@ pregunta = st.chat_input(
 if pregunta:
 
     with st.chat_message("user"):
-
         st.markdown(pregunta)
 
     st.session_state.messages.append(
