@@ -2,6 +2,26 @@ import streamlit as st
 
 from src.assistant.rag_assistant import RAGAssistant
 
+from pathlib import Path
+
+
+
+def cargar_css():
+    """
+    Carga la hoja de estilos principal de ORION AI.
+    """
+
+    BASE_DIR = Path(__file__).parent
+
+    CSS_FILE = BASE_DIR / "assets" / "style.css"
+
+    if CSS_FILE.exists():
+        with open(CSS_FILE, encoding="utf-8") as f:
+            st.markdown(
+                f"<style>{f.read()}</style>",
+                unsafe_allow_html=True,
+            )
+
 # ==========================================================
 # CONFIGURACIÓN DE LA PÁGINA
 # ==========================================================
@@ -21,6 +41,7 @@ def obtener_assistant():
 
 assistant = obtener_assistant()
 
+cargar_css()
 # ==========================================================
 # SESIÓN
 # ==========================================================
