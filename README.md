@@ -1,184 +1,116 @@
 # 🤖 ORION AI
 
-> **Corporate Knowledge Assistant**
+> **Corporate Knowledge Assistant powered by Google Gemini, LangChain
+> and FAISS**
 
-![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)
-![LangChain](https://img.shields.io/badge/LangChain-RAG-green)
-![Google Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=google)
-![FAISS](https://img.shields.io/badge/FAISS-Vector%20Database-orange)
-![Oracle ONE](https://img.shields.io/badge/Oracle%20ONE-Challenge-red)
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.59-red)
+![LangChain](https://img.shields.io/badge/LangChain-RAG-success)
+![FAISS](https://img.shields.io/badge/VectorDB-FAISS-blueviolet)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-Proyecto desarrollado para el **Challenge de Oracle Next Education (ONE)** y **Alura Latam**.
+------------------------------------------------------------------------
 
----
+## 📖 Descripción
 
-# 📖 Descripción
+**ORION AI** es un asistente corporativo basado en Retrieval-Augmented
+Generation (RAG) que permite consultar documentación empresarial
+utilizando Google Gemini, LangChain y FAISS.
 
-ORION AI es un asistente corporativo basado en Inteligencia Artificial Generativa que permite consultar documentos empresariales mediante una arquitectura **Retrieval-Augmented Generation (RAG)**.
+## ✨ Características
 
-La aplicación procesa documentos PDF, genera embeddings, almacena la información en un índice vectorial con FAISS y utiliza Google Gemini para responder preguntas en lenguaje natural.
+-   Chat con IA
+-   RAG con LangChain
+-   Google Gemini
+-   FAISS
+-   Streamlit
+-   PDFs como base de conocimiento
+-   Tiempo de respuesta
+-   Exportación de conversaciones
+-   Configuración centralizada
 
----
+## 🏗️ Arquitectura
 
-# ✨ Características
-
-- 📄 Consulta documentos PDF mediante IA.
-- 🧠 Respuestas utilizando Google Gemini.
-- 🔎 Recuperación semántica mediante FAISS.
-- 🔗 Orquestación con LangChain.
-- 💬 Interfaz conversacional desarrollada con Streamlit.
-- ⚡ Arquitectura modular y escalable.
-
----
-
-# 🏗 Arquitectura
-
-```text
+``` text
 Usuario
-    │
-    ▼
+  ↓
 Streamlit
-    │
-    ▼
+  ↓
 RAG Assistant
-    │
-    ▼
-Retriever
-    │
-    ▼
-FAISS Vector Store
-    │
-    ▼
+  ↓
+Retriever (FAISS)
+  ↓
 Google Gemini
-    │
-    ▼
+  ↓
 Respuesta
 ```
 
----
+## 📂 Estructura
 
-# 🛠 Tecnologías
-
-- Python
-- Streamlit
-- Google Gemini
-- LangChain
-- FAISS
-- PyPDF
-- Git
-- GitHub
-
----
-
-# 📂 Estructura del proyecto
-
-```text
-ORION-AI
-│
+``` text
+orion-ai/
+├── app.py
 ├── assets/
 ├── config/
 ├── data/
-│   ├── documentos/
-│   ├── faiss_index/
-│   └── vectorstore/
-│
-├── screenshots/
 ├── src/
-│   ├── assistant/
-│   ├── chains/
-│   ├── embeddings/
-│   ├── loaders/
-│   ├── prompts/
-│   ├── rag/
-│   ├── retriever/
-│   └── text_splitters/
-│
 ├── tests/
-│
-├── app.py
+├── tools/
 ├── requirements.txt
 └── README.md
 ```
 
----
+## ⚙️ Instalación
 
-# 🚀 Instalación
-
-Clonar el repositorio:
-
-```bash
+``` bash
 git clone https://github.com/deivosarthur/orion-ai.git
-```
-
-Entrar al proyecto:
-
-```bash
 cd orion-ai
-```
-
-Crear entorno virtual:
-
-```bash
 python -m venv venv
-```
-
-Activar entorno virtual:
-
-Windows
-
-```bash
 venv\Scripts\activate
-```
-
-Instalar dependencias:
-
-```bash
 pip install -r requirements.txt
 ```
 
-Ejecutar la aplicación:
+## 🔑 Variables de entorno
 
-```bash
+``` env
+GOOGLE_API_KEY=TU_API_KEY_AQUI
+```
+
+## ▶️ Ejecutar
+
+``` bash
 streamlit run app.py
 ```
 
----
+## 💬 Ejemplos
 
-# 💬 Ejemplos de preguntas
+-   ¿Cuántos días de vacaciones corresponden?
+-   ¿Qué licencias existen?
+-   ¿Cuál es la jornada laboral?
+-   ¿Qué beneficios contempla el reglamento?
 
-- ¿Cuántos días de vacaciones corresponden?
-- ¿Cuál es la jornada laboral?
-- ¿Qué beneficios contempla el reglamento?
-- ¿Qué tipos de licencias existen?
-- ¿Cómo funciona el feriado legal?
+## 🗺️ Roadmap
 
----
+### v1.0
 
-# 📌 Roadmap
+-   [x] Streamlit
+-   [x] RAG
+-   [x] Google Gemini
+-   [x] FAISS
+-   [x] Exportación de conversación
 
-- ✅ Arquitectura RAG
-- ✅ Integración con Google Gemini
-- ✅ Índice vectorial con FAISS
-- ✅ Interfaz inicial en Streamlit
-- 🔄 Rediseño de la interfaz (en desarrollo)
-- ⏳ Soporte para múltiples documentos
-- ⏳ Historial persistente de conversaciones
-- ⏳ Panel de administración
+### Futuro
 
----
+-   [ ] Dashboard
+-   [ ] Multi-documento
+-   [ ] Autenticación
 
-# 👨‍💻 Autor
+## 👨‍💻 Autor
 
-**Adolfo Puentes Hormazabal**
+Adolfo Puentes Hormazabal
 
-Proyecto desarrollado para el **Challenge de Oracle Next Education (ONE)** y **Alura Latam**.
+Repositorio: https://github.com/deivosarthur/orion-ai
 
-- GitHub: https://github.com/deivosarthur
-- LinkedIn: https://www.linkedin.com/in/adolfopuentes/
+## 📄 Licencia
 
----
-
-# 📄 Licencia
-
-Este proyecto fue desarrollado con fines educativos como parte del programa **Oracle Next Education (ONE)** y **Alura Latam**.
+MIT
