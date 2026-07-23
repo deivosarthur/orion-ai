@@ -59,3 +59,11 @@ SUGGESTED_QUESTIONS = [
     "🎁 ¿Qué beneficios contempla el reglamento?",
 
 ]
+
+ERROR_MESSAGE = (
+    "❌ Ha ocurrido un problema al procesar la consulta."
+)
+
+SYSTEM_READY = "Sistema listo para responder consultas."
+
+SYSTEM_LOADING = "Inicializando ORION AI..."

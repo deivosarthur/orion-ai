@@ -1,116 +1,247 @@
 # 🤖 ORION AI
 
-> **Corporate Knowledge Assistant powered by Google Gemini, LangChain
-> and FAISS**
+> **Corporate Knowledge Assistant**
 
-![Python](https://img.shields.io/badge/Python-3.14-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.59-red)
-![LangChain](https://img.shields.io/badge/LangChain-RAG-success)
-![FAISS](https://img.shields.io/badge/VectorDB-FAISS-blueviolet)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red?logo=streamlit)
+![LangChain](https://img.shields.io/badge/LangChain-RAG-green)
+![Google Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=google)
+![FAISS](https://img.shields.io/badge/FAISS-Vector%20Database-orange)
+![Oracle ONE](https://img.shields.io/badge/Oracle%20ONE-Challenge-red)
 
-------------------------------------------------------------------------
+Proyecto desarrollado para el **Challenge de Oracle Next Education (ONE)** y **Alura Latam**.
 
-## 📖 Descripción
+---
 
-**ORION AI** es un asistente corporativo basado en Retrieval-Augmented
-Generation (RAG) que permite consultar documentación empresarial
-utilizando Google Gemini, LangChain y FAISS.
+# 📖 Descripción
 
-## ✨ Características
+ORION AI es un asistente corporativo basado en Inteligencia Artificial Generativa que permite consultar documentos empresariales mediante una arquitectura **Retrieval-Augmented Generation (RAG)**.
 
--   Chat con IA
--   RAG con LangChain
--   Google Gemini
--   FAISS
--   Streamlit
--   PDFs como base de conocimiento
--   Tiempo de respuesta
--   Exportación de conversaciones
--   Configuración centralizada
+La aplicación procesa documentos PDF, genera embeddings, almacena la información en un índice vectorial con FAISS y utiliza Google Gemini para responder preguntas en lenguaje natural.
 
-## 🏗️ Arquitectura
+---
 
-``` text
+# ✨ Características
+
+- 📄 Consulta documentos PDF mediante IA.
+- 🧠 Respuestas utilizando Google Gemini.
+- 🔎 Recuperación semántica mediante FAISS.
+- 🔗 Orquestación con LangChain.
+- 💬 Interfaz conversacional desarrollada con Streamlit.
+- ⚡ Arquitectura modular y escalable.
+
+---
+
+# 🏗 Arquitectura
+
+```text
 Usuario
-  ↓
+    │
+    ▼
 Streamlit
-  ↓
+    │
+    ▼
 RAG Assistant
-  ↓
-Retriever (FAISS)
-  ↓
+    │
+    ▼
+Retriever
+    │
+    ▼
+FAISS Vector Store
+    │
+    ▼
 Google Gemini
-  ↓
+    │
+    ▼
 Respuesta
 ```
 
-## 📂 Estructura
+---
 
-``` text
-orion-ai/
-├── app.py
+# 🛠 Tecnologías
+
+- Python
+- Streamlit
+- Google Gemini
+- LangChain
+- FAISS
+- PyPDF
+- Git
+- GitHub
+
+---
+
+# 📂 Estructura del proyecto
+
+```text
+ORION-AI
+│
 ├── assets/
 ├── config/
 ├── data/
+│   ├── documentos/
+│   ├── faiss_index/
+│   └── vectorstore/
+│
+├── screenshots/
 ├── src/
+│   ├── assistant/
+│   ├── chains/
+│   ├── embeddings/
+│   ├── loaders/
+│   ├── prompts/
+│   ├── rag/
+│   ├── retriever/
+│   └── text_splitters/
+│
 ├── tests/
-├── tools/
+│
+├── app.py
 ├── requirements.txt
 └── README.md
 ```
 
-## ⚙️ Instalación
+---
 
-``` bash
+# 🚀 Instalación
+
+Clonar el repositorio:
+
+```bash
 git clone https://github.com/deivosarthur/orion-ai.git
+```
+
+Entrar al proyecto:
+
+```bash
 cd orion-ai
+```
+
+Crear entorno virtual:
+
+```bash
 python -m venv venv
+```
+
+Activar entorno virtual:
+
+Windows
+
+```bash
 venv\Scripts\activate
+```
+
+Instalar dependencias:
+
+```bash
 pip install -r requirements.txt
 ```
 
-## 🔑 Variables de entorno
+Ejecutar la aplicación:
 
-``` env
-GOOGLE_API_KEY=TU_API_KEY_AQUI
-```
-
-## ▶️ Ejecutar
-
-``` bash
+```bash
 streamlit run app.py
 ```
 
-## 💬 Ejemplos
+---
 
--   ¿Cuántos días de vacaciones corresponden?
--   ¿Qué licencias existen?
--   ¿Cuál es la jornada laboral?
--   ¿Qué beneficios contempla el reglamento?
+# 💬 Ejemplos de preguntas
 
-## 🗺️ Roadmap
+- ¿Cuántos días de vacaciones corresponden?
+- ¿Cuál es la jornada laboral?
+- ¿Qué beneficios contempla el reglamento?
+- ¿Qué tipos de licencias existen?
+- ¿Cómo funciona el feriado legal?
 
-### v1.0
+---
 
--   [x] Streamlit
--   [x] RAG
--   [x] Google Gemini
--   [x] FAISS
--   [x] Exportación de conversación
+# 📌 Roadmap
 
-### Futuro
+- ✅ Arquitectura RAG
+- ✅ Integración con Google Gemini
+- ✅ Índice vectorial con FAISS
+- ✅ Interfaz inicial en Streamlit
+- 🔄 Rediseño de la interfaz (en desarrollo)
+- ⏳ Soporte para múltiples documentos
+- ⏳ Historial persistente de conversaciones
+- ⏳ Panel de administración
 
--   [ ] Dashboard
--   [ ] Multi-documento
--   [ ] Autenticación
+---
 
-## 👨‍💻 Autor
+# 👨‍💻 Autor
 
-Adolfo Puentes Hormazabal
+**Adolfo Puentes Hormazabal**
 
-Repositorio: https://github.com/deivosarthur/orion-ai
+Proyecto desarrollado para el **Challenge de Oracle Next Education (ONE)** y **Alura Latam**.
 
-## 📄 Licencia
+- GitHub: https://github.com/deivosarthur
+- LinkedIn: https://www.linkedin.com/in/adolfopuentes/
 
-MIT
+---
+
+# 📄 Licencia
+
+Este proyecto fue desarrollado con fines educativos como parte del programa **Oracle Next Education (ONE)** y **Alura Latam**.
+```
+alura-agente-rrhh
+├─ app.py
+├─ assets
+│  ├─ banner.png
+│  ├─ favicon.png
+│  ├─ logo.svg
+│  └─ style.css
+├─ config
+│  ├─ app_settings.py
+│  └─ config.py
+├─ data
+│  ├─ documentos
+│  │  ├─ fuente
+│  │  │  ├─ 00_empresa.md
+│  │  │  ├─ 01_reglamento.md
+│  │  │  ├─ 02_vacaciones.md
+│  │  │  ├─ 03_beneficios.md
+│  │  │  ├─ 04_teletrabajo.md
+│  │  │  └─ 05_faq.md
+│  │  └─ Reglamento_Prueba.pdf
+│  └─ faiss_index
+│     ├─ index.faiss
+│     └─ index.pkl
+├─ prueba.py
+├─ README.md
+├─ requirements.txt
+├─ screenshots
+├─ src
+│  ├─ assistant
+│  │  └─ rag_assistant.py
+│  ├─ chains
+│  │  └─ rag_chain.py
+│  ├─ embeddings
+│  │  └─ embedding_generator.py
+│  ├─ loaders
+│  │  └─ pdf_loader.py
+│  ├─ prompts
+│  ├─ rag
+│  │  ├─ vector_store.py
+│  │  └─ vector_store_manager.py
+│  ├─ retriever
+│  │  └─ retriever.py
+│  ├─ text_splitters
+│  │  └─ text_splitter.py
+│  └─ utils
+├─ tests
+│  ├─ listar_modelos.py
+│  ├─ test_embeddings.py
+│  ├─ test_gemini.py
+│  ├─ test_guardar_vectorstore.py
+│  ├─ test_pdf_loader.py
+│  ├─ test_rag_assistant.py
+│  ├─ test_rag_chain.py
+│  ├─ test_retriever.py
+│  ├─ test_text_splitter.py
+│  ├─ test_vectorstore.py
+│  └─ test_vector_store_manager.py
+├─ tools
+│  └─ generar_pdf.py
+└─ venv
+
+```
