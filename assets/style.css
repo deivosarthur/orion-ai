@@ -218,3 +218,54 @@ hr{
     font-size:13px;
 
 }
+
+/* ==========================================================
+   WELCOME
+========================================================== */
+
+.welcome-box{
+    background:#FFFFFF;
+    border:1px solid #E2E8F0;
+    border-radius:16px;
+    padding:24px;
+    margin-bottom:20px;
+}
+
+.welcome-box h2{
+    margin:0 0 10px;
+    color:#1E293B;
+}
+
+.welcome-box p{
+    color:#475569;
+    margin:0;
+    line-height:1.6;
+}
+
+/* ==========================================================
+   QUESTION CARD
+========================================================== */
+
+.question-card{
+
+    background:#FFFFFF;
+
+    border:1px solid #E2E8F0;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    margin-bottom:15px;
+
+    transition:0.2s;
+
+}
+
+.question-card:hover{
+
+    border-color:#2563EB;
+
+    transform:translateY(-2px);
+
+}

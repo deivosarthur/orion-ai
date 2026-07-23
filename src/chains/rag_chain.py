@@ -2,15 +2,15 @@ import os
 
 from dotenv import load_dotenv
 
-from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
 
 modelo = ChatGoogleGenerativeAI(
     model=os.getenv("GEMINI_MODEL"),
-    temperature=0
+    temperature=0,
 )
 
 prompt = ChatPromptTemplate.from_template(
@@ -34,25 +34,31 @@ Pregunta:
 
 def crear_rag_chain(retriever):
 
+    chain = (
+        prompt
+        | modelo
+        | StrOutputParser()
+    )
+
     def responder(pregunta):
 
         documentos = retriever.invoke(pregunta)
 
         contexto = "\n\n".join(
-            doc.page_content for doc in documentos
+            doc.page_content
+            for doc in documentos
         )
 
-        chain = (
-            prompt
-            | modelo
-            | StrOutputParser()
-        )
-
-        return chain.invoke(
+        respuesta = chain.invoke(
             {
                 "context": contexto,
-                "question": pregunta
+                "question": pregunta,
             }
         )
+
+        return {
+            "respuesta": respuesta,
+            "documentos": documentos,
+        }
 
     return responder

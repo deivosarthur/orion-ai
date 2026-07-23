@@ -1,8 +1,8 @@
 from config.config import DOCUMENTOS_DIR, FAISS_INDEX_DIR
+from src.chains.rag_chain import crear_rag_chain
 from src.rag.vector_store_manager import obtener_vectorstore
 from src.retriever.retriever import obtener_retriever
-from src.chains.rag_chain import crear_rag_chain
-
+import traceback
 
 class RAGAssistant:
 
@@ -30,6 +30,19 @@ class RAGAssistant:
         pregunta,
     ):
 
-        return self.rag(
-            pregunta
-        )
+        try:
+
+            return self.rag(
+                pregunta
+            )
+
+        except Exception as e:
+
+            return {
+                "respuesta": (
+                    "❌ Ocurrió un error al consultar el asistente.\n\n"
+                    "Verifica la configuración del sistema o inténtalo nuevamente."
+                ),
+                "documentos": [],
+                "error": str(e),
+            }
