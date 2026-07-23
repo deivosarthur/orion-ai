@@ -1,51 +1,105 @@
 # 🤖 ORION AI
 
-> **Corporate Knowledge Assistant powered by Google Gemini, LangChain
-> and FAISS**
+::: {align="center"}
+# Corporate Knowledge Assistant
 
-![Python](https://img.shields.io/badge/Python-3.14-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.59-red)
-![LangChain](https://img.shields.io/badge/LangChain-RAG-success)
-![FAISS](https://img.shields.io/badge/VectorDB-FAISS-blueviolet)
-![License](https://img.shields.io/badge/License-MIT-green)
+### *Transformando documentos en conocimiento inteligente*
+
+[![Python](https://img.shields.io/badge/Python-3.14-blue.svg)]()
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-red.svg)]()
+[![LangChain](https://img.shields.io/badge/LangChain-RAG-green.svg)]()
+[![Google
+Gemini](https://img.shields.io/badge/Google-Gemini-orange.svg)]()
+[![FAISS](https://img.shields.io/badge/VectorDB-FAISS-blueviolet.svg)]()
+[![License:
+MIT](https://img.shields.io/badge/License-MIT-success.svg)]()
+
+**ORION AI** es un asistente corporativo basado en **Retrieval-Augmented
+Generation (RAG)** que transforma documentos PDF en una base de
+conocimiento inteligente utilizando **Google Gemini**, **LangChain**,
+**FAISS** y **Streamlit**.
+:::
 
 ------------------------------------------------------------------------
 
-## 📖 Descripción
+# 📸 Vista previa
 
-**ORION AI** es un asistente corporativo basado en Retrieval-Augmented
-Generation (RAG) que permite consultar documentación empresarial
-utilizando Google Gemini, LangChain y FAISS.
+> Agrega aquí una captura del proyecto.
 
-## ✨ Características
-
--   Chat con IA
--   RAG con LangChain
--   Google Gemini
--   FAISS
--   Streamlit
--   PDFs como base de conocimiento
--   Tiempo de respuesta
--   Exportación de conversaciones
--   Configuración centralizada
-
-## 🏗️ Arquitectura
-
-``` text
-Usuario
-  ↓
-Streamlit
-  ↓
-RAG Assistant
-  ↓
-Retriever (FAISS)
-  ↓
-Google Gemini
-  ↓
-Respuesta
+``` markdown
+![ORION AI](screenshots/home.png)
 ```
 
-## 📂 Estructura
+------------------------------------------------------------------------
+
+# 🚀 Características
+
+-   Chat inteligente con IA.
+-   Respuestas fundamentadas en documentos.
+-   Motor RAG con LangChain.
+-   Índice vectorial mediante FAISS.
+-   Integración con Google Gemini.
+-   Interfaz desarrollada con Streamlit.
+-   Exportación de conversaciones.
+-   Tiempo de respuesta.
+-   Arquitectura modular.
+-   Configuración centralizada.
+-   Fácil mantenimiento y escalabilidad.
+
+------------------------------------------------------------------------
+
+# 🏗 Arquitectura
+
+``` text
+                 Usuario
+                    │
+                    ▼
+        Streamlit Web Interface
+                    │
+                    ▼
+             ORION Assistant
+                    │
+          ┌─────────┴─────────┐
+          ▼                   ▼
+      Retriever          Prompt Builder
+          │                   │
+          └─────────┬─────────┘
+                    ▼
+             Google Gemini
+                    │
+                    ▼
+             Respuesta Final
+```
+
+## Flujo RAG
+
+``` mermaid
+flowchart TD
+A[Usuario] --> B[Pregunta]
+B --> C[Retriever FAISS]
+C --> D[Chunks relevantes]
+D --> E[Prompt]
+E --> F[Google Gemini]
+F --> G[Respuesta]
+```
+
+------------------------------------------------------------------------
+
+# 🛠 Tecnologías
+
+  Tecnología      Uso
+  --------------- ----------------
+  Python          Backend
+  Streamlit       Interfaz
+  LangChain       Orquestación
+  Google Gemini   LLM
+  FAISS           Base vectorial
+  dotenv          Configuración
+  Pydantic        Validación
+
+------------------------------------------------------------------------
+
+# 📂 Estructura del proyecto
 
 ``` text
 orion-ai/
@@ -53,64 +107,142 @@ orion-ai/
 ├── assets/
 ├── config/
 ├── data/
+│   ├── documentos/
+│   └── faiss_index/
+├── screenshots/
 ├── src/
+│   ├── assistant/
+│   ├── chains/
+│   ├── embeddings/
+│   ├── loaders/
+│   ├── prompts/
+│   ├── rag/
+│   ├── retriever/
+│   ├── text_splitters/
+│   └── utils/
 ├── tests/
 ├── tools/
 ├── requirements.txt
 └── README.md
 ```
 
-## ⚙️ Instalación
+------------------------------------------------------------------------
+
+# ⚙ Instalación
 
 ``` bash
 git clone https://github.com/deivosarthur/orion-ai.git
 cd orion-ai
+
 python -m venv venv
+
+# Windows
 venv\Scripts\activate
+
 pip install -r requirements.txt
 ```
 
-## 🔑 Variables de entorno
+## Variables de entorno
 
 ``` env
 GOOGLE_API_KEY=TU_API_KEY_AQUI
 ```
 
-## ▶️ Ejecutar
+## Ejecutar
 
 ``` bash
 streamlit run app.py
 ```
 
-## 💬 Ejemplos
+------------------------------------------------------------------------
+
+# 💡 Ejemplos
 
 -   ¿Cuántos días de vacaciones corresponden?
--   ¿Qué licencias existen?
--   ¿Cuál es la jornada laboral?
 -   ¿Qué beneficios contempla el reglamento?
+-   ¿Cuál es la jornada laboral?
+-   Resume el documento.
 
-## 🗺️ Roadmap
+------------------------------------------------------------------------
 
-### v1.0
+# 📈 Estado del proyecto
 
--   [x] Streamlit
+  Módulo           Estado
+  --------------- --------
+  UI                 ✅
+  RAG                ✅
+  FAISS              ✅
+  Gemini             ✅
+  Historial          ✅
+  Exportación        ✅
+  Configuración      ✅
+  Documentación      🚧
+
+------------------------------------------------------------------------
+
+# 🛣 Roadmap
+
+## v1.0
+
+-   [x] Chat IA
 -   [x] RAG
--   [x] Google Gemini
 -   [x] FAISS
--   [x] Exportación de conversación
+-   [x] Google Gemini
+-   [x] Exportar conversación
 
-### Futuro
+## Próximas versiones
 
+-   [ ] Docker
+-   [ ] API REST
+-   [ ] Multiusuario
 -   [ ] Dashboard
--   [ ] Multi-documento
--   [ ] Autenticación
+-   [ ] OCR
+-   [ ] Re-ranking
+-   [ ] Hybrid Search
+-   [ ] Múltiples bases documentales
 
-## 👨‍💻 Autor
+------------------------------------------------------------------------
 
-Adolfo Puentes Hormazabal
+# 📚 Lo que aprendí
 
-Repositorio: https://github.com/deivosarthur/orion-ai
+Durante este proyecto se aplicaron conocimientos sobre:
 
-## 📄 Licencia
+-   Arquitecturas RAG.
+-   Ingeniería de Prompts.
+-   LangChain.
+-   Google Gemini.
+-   Bases vectoriales.
+-   FAISS.
+-   Streamlit.
+-   Modularización.
+-   Git y GitHub.
+-   Documentación técnica.
 
-MIT
+------------------------------------------------------------------------
+
+# 👨‍💻 Autor
+
+**Adolfo Puentes Hormazabal**
+
+GitHub: https://github.com/deivosarthur/orion-ai
+
+------------------------------------------------------------------------
+
+# 🙏 Agradecimientos
+
+-   Oracle Next Education
+-   Alura LATAM
+-   Google Gemini
+-   LangChain
+-   Streamlit
+
+------------------------------------------------------------------------
+
+# 📄 Licencia
+
+Distribuido bajo la licencia **MIT**.
+
+------------------------------------------------------------------------
+
+> ⭐ Si este proyecto te resulta interesante, considera darle una
+> estrella al repositorio.
